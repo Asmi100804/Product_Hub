@@ -3,16 +3,16 @@ import cors from "cors";
 import path from "path";
 import http from "http";
 
-import { ENV } from "./config/env";
+import { ENV } from "./config/env.js";
 import { clerkMiddleware } from "@clerk/express";
 
-import userRoutes from "./routes/userRoutes";
-import productRoutes from "./routes/productRoutes";
-import commentRoutes from "./routes/commentRoutes";
-import conversationRoutes from "./routes/conversationRoutes";
-import notificationRoutes from "./routes/notificationRoutes";
-import { attachWebSocketServer } from "./ws/server";
-import { hub } from "./ws/hub";
+import userRoutes from "./routes/userRoutes.js";
+import productRoutes from "./routes/productRoutes.js";
+import commentRoutes from "./routes/commentRoutes.js";
+import conversationRoutes from "./routes/conversationRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
+import { attachWebSocketServer } from "./ws/server.js";
+import { hub } from "./ws/hub.js";
 
 const app = express();
 

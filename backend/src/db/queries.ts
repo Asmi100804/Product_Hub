@@ -1,4 +1,4 @@
-import { db } from "./index";
+import { db } from "./index.js";
 import { and, asc, desc, eq, isNull, sql, type SQL } from "drizzle-orm";
 import {
   users,
@@ -8,7 +8,7 @@ import {
   type NewUser,
   type NewComment,
   type NewProduct,
-} from "./schema";
+} from "./schema.js";
 
 const publicUser = { columns: { id: true, name: true, imageUrl: true } } as const;
 

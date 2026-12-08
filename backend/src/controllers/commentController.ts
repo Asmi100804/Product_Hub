@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
-import * as queries from "../db/queries";
+import * as queries from "../db/queries.js";
 import { getAuth } from "@clerk/express";
-import { MAX_COMMENT_LENGTH, isUuid, parseLimit } from "../lib/validation";
-import { hub } from "../ws/hub";
+import { MAX_COMMENT_LENGTH, isUuid, parseLimit } from "../lib/validation.js";
+import { hub } from "../ws/hub.js";
 
 const parseContent = (value: unknown): { content?: string; error?: string } => {
   if (typeof value !== "string" || !value.trim()) return { error: "Comment content is required" };

@@ -1,7 +1,7 @@
 import type { WebSocket } from "ws";
-import * as chat from "../db/chatQueries";
-import { hub } from "../ws/hub";
-import { MAX_MESSAGE_LENGTH, isClientMessageId, isUuid } from "../lib/validation";
+import * as chat from "../db/chatQueries.js";
+import { hub } from "../ws/hub.js";
+import { MAX_MESSAGE_LENGTH, isClientMessageId, isUuid } from "../lib/validation.js";
 
 export class ChatError extends Error {
   constructor(

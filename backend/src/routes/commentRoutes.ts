@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireAuth } from "@clerk/express";
-import * as commentController from "../controllers/commentController";
-import { commentLimiter } from "../middleware/rateLimit";
+import * as commentController from "../controllers/commentController.js";
+import { commentLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
 

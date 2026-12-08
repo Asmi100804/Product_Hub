@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { getAuth } from "@clerk/express";
-import * as queries from "../db/queries";
-import { isUuid } from "../lib/validation";
+import * as queries from "../db/queries.js";
+import { isUuid } from "../lib/validation.js";
 
 // GET /api/notifications -> latest notifications + unread count
 export const getNotifications = async (req: Request, res: Response) => {

@@ -1,6 +1,6 @@
-import { db } from "./index";
+import { db } from "./index.js";
 import { and, desc, eq, gt, inArray, isNull, lt, ne, sql } from "drizzle-orm";
-import { conversationParticipants, conversations, messages, users } from "./schema";
+import { conversationParticipants, conversations, messages, users } from "./schema.js";
 
 // the shape of a message sent to clients
 const messageColumns = {

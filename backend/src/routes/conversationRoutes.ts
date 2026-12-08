@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { requireAuth } from "@clerk/express";
-import * as controller from "../controllers/conversationController";
-import { messageLimiter, startConversationLimiter } from "../middleware/rateLimit";
+import * as controller from "../controllers/conversationController.js";
+import { messageLimiter, startConversationLimiter } from "../middleware/rateLimit.js";
 
 const router = Router();
 

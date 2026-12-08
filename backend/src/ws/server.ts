@@ -1,16 +1,16 @@
 import type { Server } from "http";
 import { WebSocketServer, WebSocket, type RawData } from "ws";
 import { verifyToken } from "@clerk/express";
-import { ENV } from "../config/env";
-import { hub } from "./hub";
-import { messageLimiter } from "../middleware/rateLimit";
+import { ENV } from "../config/env.js";
+import { hub } from "./hub.js";
+import { messageLimiter } from "../middleware/rateLimit.js";
 import {
   ChatError,
   deliverPendingMessages,
   markRead,
   sendMessage,
-} from "../services/messageService";
-import * as chat from "../db/chatQueries";
+} from "../services/messageService.js";
+import * as chat from "../db/chatQueries.js";
 
 /*
  * WebSocket protocol  (every frame is JSON: { type: string, data?: any })

@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { requireAuth } from "@clerk/express";
-import * as controller from "../controllers/notificationController";
+import * as controller from "../controllers/notificationController.js";
 
 const router = Router();
 

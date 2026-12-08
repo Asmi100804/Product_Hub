@@ -1,9 +1,9 @@
 import type { Request, Response } from "express";
 import { getAuth } from "@clerk/express";
-import * as queries from "../db/queries";
-import * as chat from "../db/chatQueries";
-import { ChatError, markRead, sendMessage } from "../services/messageService";
-import { isUuid, parseLimit } from "../lib/validation";
+import * as queries from "../db/queries.js";
+import * as chat from "../db/chatQueries.js";
+import { ChatError, markRead, sendMessage } from "../services/messageService.js";
+import { isUuid, parseLimit } from "../lib/validation.js";
 
 const handleError = (res: Response, error: unknown, fallback: string) => {
   if (error instanceof ChatError) return res.status(error.status).json({ error: error.message });
