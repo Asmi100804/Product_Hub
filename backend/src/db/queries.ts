@@ -10,6 +10,8 @@ import {
   type NewProduct,
 } from "./schema";
 
+const publicUser = { columns: { id: true, name: true, imageUrl: true } } as const;
+
 // USER QUERIES
 export const createUser = async (data: NewUser) => {
   const [user] = await db.insert(users).values(data).returning();
@@ -59,7 +61,7 @@ export const createProduct = async (data: NewProduct) => {
 
 export const getAllProducts = async () => {
   return db.query.products.findMany({
-    with: { user: true },
+    with: { user: publicUser },
     orderBy: (products, { desc }) => [desc(products.createdAt)], // desc means: you will see the latest products first
     // the square brackets are required because Drizzle ORM's orderBy expects an array, even for a single column.
   });
@@ -68,16 +70,14 @@ export const getAllProducts = async () => {
 export const getProductById = async (id: string) => {
   return db.query.products.findFirst({
     where: eq(products.id, id),
-    // comments are no longer loaded here: they are paginated through
-    // GET /api/comments/product/:productId (see getTopLevelComments / getReplies below)
-    with: { user: true },
+    with: { user: publicUser },
   });
 };
 
 export const getProductsByUserId = async (userId: string) => {
   return db.query.products.findMany({
     where: eq(products.userId, userId),
-    with: { user: true },
+    with: { user: publicUser },
     orderBy: (products, { desc }) => [desc(products.createdAt)],
   });
 };
