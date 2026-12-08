@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": "./src", // Where your source files are
     "outDir": "./dist", // Where compiled JS goes
-    "module": "commonjs", // Output format (require/module.exports)
+    "module": "preserve", // Output format (require/module.exports)
     "target": "es2022", // JS version to compile to (modern)
     "esModuleInterop": true, // Allows `import x from 'y'` syntax with CommonJS modules
     "strict": true, // Enables all strict type-checking
